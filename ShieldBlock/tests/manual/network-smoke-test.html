@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShieldBlock local network smoke test</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.6}
+button{padding:10px;font:inherit;cursor:pointer}
+pre{padding:14px;background:#eee;color:#111;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>ShieldBlock network smoke test</h1>
+<p>These are harmless loopback-only network probes. They test custom filtering, allowlisting and real Chrome block-rule counting without contacting advertising networks.</p>
+<ol>
+<li>Open the ShieldBlock dashboard, save your existing rules, then append this rule:</li>
+</ol>
+<pre>|http://127.0.0.1:8766/shieldblock-ad-probe.js|$script</pre>
+<p>Click Run. The ad probe should report blocked or failed, while the content probe loads. Check the toolbar's network block-rule count. With protection paused for this site, both probes should load.</p>
+<p>Repeat at <a href="http://127.0.0.1:8765/network-smoke-test.html">127.0.0.1</a> and <a href="http://localhost:8765/network-smoke-test.html">localhost</a>. Allowlisting one hostname should not automatically allow the other.</p>
+<button id="run">Run network probes</button>
+<pre id="result" aria-live="polite">Ready</pre>
+<p>Remove the test custom rule and test allowlist entries when finished.</p>
+<script>
+async function probe(name){
+  const script=document.createElement('script');
+  script.src='http://127.0.0.1:8766/shieldblock-'+name+'-probe.js';
+  return new Promise(resolve=>{
+    const done=result=>{script.remove();resolve(name+': '+result)};
+    script.onload=()=>done('loaded');script.onerror=()=>done('blocked or network error');
+    document.head.append(script);
+  });
+}
+document.getElementById('run').onclick=async()=>{
+  const button=document.getElementById('run');button.disabled=true;
+  document.getElementById('result').textContent='Running…';
+  const results=await Promise.all([probe('ad'),probe('content')]);
+  document.getElementById('result').textContent=results.join('\n');button.disabled=false;
+};
+</script>
+</html>

@@ -1,0 +1,510 @@
+ShieldBlock 3.2.0 — validation report
+Date: December 27, 2026
+Node v24.24.0
+
+Automated suite: 130 passed, 0 failed, 0 skipped.
+All first-party .js/.mjs files passed node --check.
+New tests include native Fetch Response parsing and clone behavior, XHR
+fixtures, nested player/resolve_url payloads, preserving live video data,
+migration, selective DNR rule scope, no auto site pause, and confirmed
+ad shortener restoration. Node tests are simulated and NOT live Chrome,
+live YouTube, or measurements of actual blocked advertisements.
+
+Source comparison with 3.1.0 (byte-for-byte unchanged):
+PASS base-rules.json
+PASS community-rules.json
+PASS cosmetic-data.json
+PASS initial-rules.json
+PASS navigation-rules.json
+PASS primevideo-rules.json
+PASS streaming-rules.json
+PASS statistics.js
+PASS filter-compiler.js
+PASS custom-rules.js
+PASS cosmetic-compiler.js
+PASS cosmetic.js
+PASS filter-sources/ATTRIBUTION.md
+PASS filter-sources/easyprivacy.txt
+PASS filter-sources/easylist.txt
+
+Chrome for Testing 159.0.8154.112 — fresh binary downloaded and version
+confirmed; attempted launching an empty headless browser on December
+27, 2026. It aborted before a page or extension could load:
+chrome/browser/process_singleton_posix.cc:297 —
+socket() failed: Operation not permitted (1).
+Live installation, live YouTube anti-adblock behavior, live stream
+continuity and actual site blocking rates: NOT VERIFIED. This upgrade
+does not guarantee a successful anti-adblock bypass. Narrow player-first
+retry permits some first-party ad API requests; filtering remains on.
+The 111,967 supported source network-filter entries are not a blocked-ad
+count. Actual DNR match counts are collected only by Chrome under the
+existing unpacked-extension statistics permissions.
+
+Full current run:
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> shieldblock@3.2.0 test
+> node --test tests/*.test.mjs
+
+✔ background initialization and popup commands run end-to-end using Chrome API mocks (345.49578ms)
+✔ YouTube warning recovery validates sender, changes only YouTube and reloads at most once (9.276049ms)
+✔ native Skip Ad works on an unfamiliar website without modifying video (19.166801ms)
+✔ ignores unsafe or unrelated controls: Skip Intro {} (10.934786ms)
+✔ ignores unsafe or unrelated controls: Skip Recap {} (2.575409ms)
+✔ ignores unsafe or unrelated controls: Skip {} (2.36424ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"disabled":true} (2.846956ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"hidden":true} (2.353573ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"outside":true} (2.680135ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"covered":true} (2.836722ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"inDialog":true} (3.134901ms)
+✔ compatibility mode immediately removes cosmetic and auto-skip behavior (7.386984ms)
+✔ global/site pause and auto-skip off prevent automatic clicks (8.816957ms)
+✔ ordinary pages without videos do not start a repeating skip timer (3.332649ms)
+✔ domain compression retains distinct conditions and represents every source filter (5.917461ms)
+✔ large host list groups into bounded request-domain chunks rather than losing coverage (82.49484ms)
+✔ EasyList cosmetics use exact site exceptions, exclusions and simple disable switches (4.135648ms)
+✔ persistent counters track static/dynamic block matches, never allowances, across browser sessions (4.833528ms)
+✔ cosmetic engine hides only visible matching ad elements and counts actual display changes (10.006207ms)
+✔ cosmetic engine protects playback, sensitive containers, forms and non-ad iframes (3.281762ms)
+✔ cosmetic hiding reverses on pause, compatibility, selector change and removed content (1.917317ms)
+✔ dedicated video domains and paused sites suppress new cosmetic filtering (3.471117ms)
+✔ every packaged static rule has correct verified-stat classification, and static quota is respected (122.86544ms)
+✔ custom blocks, exceptions, document exceptions and comments compile with distinct IDs (3.989257ms)
+✔ custom rules reject malformed, dangerous, unsupported and over-limit filters (15.65285ms)
+✔ custom generic rules retain playback safety while document exceptions apply to documents (0.754136ms)
+✔ compiler puts supported exceptions first and handles unknown modifiers safely (2.036958ms)
+✔ stable action ID namespaces remain disjoint at the full list quota (53.195332ms)
+✔ live counters count real block matches, not allowance matches, and store no URLs (3.519901ms)
+✔ stats do not count ambiguous old community IDs during migration and report unavailable outside unpacked builds (0.374053ms)
+✔ redirect rules target known ad-click destinations only, with third-party main-frame scope (1.123292ms)
+✔ YouTube filter prunes only recognized ad fields from known player payloads (3.465909ms)
+✔ newsletter popup automatically dismissed without article text (82.213677ms)
+✔ dismissible subscription offer closes using native button (15.390865ms)
+✔ full-screen ad popup closes without touching other content (15.82302ms)
+✔ explicitly labelled advertisement dialog closes (7.635748ms)
+✔ newsletter form permits an explicit non-submit dismiss button (13.5142ms)
+✔ genuine subscriber-only gate matching reported screenshot stays intact (9.566075ms)
+✔ paywall with a close-like control is not clicked (6.945238ms)
+✔ structured paid-content metadata suppresses popup cleanup (7.421135ms)
+✔ explicit read-access gate without paid metadata stays intact (11.711415ms)
+✔ native close is not fabricated for a non-dismissible offer (10.789427ms)
+✔ protects ordinary dialog (5.303065ms)
+✔ protects cookie permission (6.009278ms)
+✔ protects login (6.861873ms)
+✔ protects checkout (9.819626ms)
+✔ protects age verification (8.17464ms)
+✔ protects password form (13.32873ms)
+✔ protects disabled control (8.497986ms)
+✔ protects hidden control (27.205891ms)
+✔ protects submit control (7.951073ms)
+✔ protects external link (4.668479ms)
+✔ protects media inside overlay (4.96095ms)
+✔ protects iframe inside overlay (3.493671ms)
+✔ visible active playback, fullscreen, and PiP suppress popup actions (17.447157ms)
+✔ covered control is not auto-clicked (5.219229ms)
+✔ per-site pause, compatibility, global pause, and explicit cleanup disable are honored (12.995308ms)
+✔ mutation observer catches a late popup without repeated clicking (20.583445ms)
+✔ changing cleanup toggle cancels pending dismissal and re-enables scanning (18.12309ms)
+✔ 1.9 enables cleanup once while preserving previous experimental choices (2.505512ms)
+✔ Prime countdown mute requires two observations and restores original audio when ad ends (22.948931ms)
+✔ Prime mute ignores shopping pages, unrelated hosts, normal labels and hidden timers (56.054856ms)
+✔ Prime mute is opt-in, respects global pause and site compatibility, and stops polling (48.932905ms)
+✔ Prime mute preserves originally muted audio and respects a manual unmute (17.123024ms)
+✔ Prime mute restores when player disappears, source changes, playback ends or page hides (58.502132ms)
+✔ manifest references every bundled entry point; quotas and rule structures fit (341.606936ms)
+✔ baseline ad networks blocked on unfamiliar and streaming sites (1585.528604ms)
+✔ common video delivery stays available (746.649559ms)
+✔ generic filters cannot block main-frame navigation or media resources (1.604817ms)
+✔ document and rule exceptions plus filters keep ordering (87.445978ms)
+✔ site-specific compatibility allows player requests but still blocks image and ping ads (550.408593ms)
+✔ global pause and site pause preserve unrelated site isolation (288.653809ms)
+✔ old invasive defaults migrate once; explicit later choices persist (1.301259ms)
+✔ video engines respect disabled, compatible, paused and global-off settings (0.649458ms)
+✔ list compiler deduplicates, prioritizes exceptions, and applies playback policy to refreshes (1.926872ms)
+✔ targeted tracking and ad-redirect rules do not broadly block site navigation (391.446839ms)
+✔ optional Prime Video rules block known ad XHRs only and respect playback/site/global exceptions (2715.63169ms)
+✔ expanded snapshot blocks additional ad/analytics hosts while preserving ordinary website URLs (367.448687ms)
+✔ 3.2 migration removes only exact YouTube root exceptions and enables its player engine once (0.460713ms)
+✔ player-first recovery allows just three scoped XHR paths and cannot count as a block (1504.279956ms)
+✔ popup and dashboard markup have unique IDs, linked scripts and no missing statically referenced controls (17.862317ms)
+✔ dashboard controls send real commands and render resulting state (179.027238ms)
+✔ toolbar renders actual tab and session counts and opens the full dashboard (50.596709ms)
+✔ YouTube toolbar recovery controls are connected to the correct worker commands (49.870254ms)
+✔ new resolve_url prefetch and nested envelopes prune metadata without touching live-media data (4.750854ms)
+✔ initial data and serialized player response paths remove only recognized metadata (1.661602ms)
+✔ Fetch native response parsing covers /youtubei/v1/player?key=test (7.255004ms)
+✔ Fetch native response parsing covers /youtubei/v1/get_watch (2.555288ms)
+✔ Fetch native response parsing covers /youtubei/v1/resolve_url (2.724122ms)
+✔ Fetch native response parsing covers /watch?v=abc (7.891093ms)
+✔ Fetch native response parsing covers /playlist?list=abc (2.009055ms)
+✔ direct native Response prototype parsing on selected endpoint works (1.988505ms)
+✔ XHR text and object response paths handle real metadata and preserve XSSI prefix (4.960368ms)
+✔ does not modify unrelated same-origin (1.716725ms)
+✔ does not modify lookalike endpoint (1.478186ms)
+✔ does not modify third party (1.462923ms)
+✔ does not modify cross-origin redirect (1.537816ms)
+✔ does not modify failed response (1.126847ms)
+✔ explicit pause passes native player response through (1.179906ms)
+✔ registration replaces obsolete early script and respects unrelated exclusion (0.551711ms)
+✔ confirmed visible YouTube hard-block warning requests recovery just once (14.113231ms)
+✔ no recovery for hidden warning (3.51256ms)
+✔ no recovery for hidden allow control (1.345105ms)
+✔ no recovery for no allow control (1.570865ms)
+✔ no recovery for soft warning (1.179406ms)
+✔ no recovery for unrelated player error (1.051954ms)
+✔ no recovery for outside player (1.167588ms)
+✔ no recovery for actively playing (1.695904ms)
+✔ no recovery for homepage (1.799019ms)
+✔ no recovery for lookalike host (1.340899ms)
+✔ no recovery for insecure origin (1.070461ms)
+✔ no recovery for hidden tab (0.975439ms)
+✔ recovery respects global pause (2.854357ms)
+✔ recovery respects site allowlist (1.572948ms)
+✔ recovery respects compatibility (1.527791ms)
+✔ recovery respects player-first retry already active (1.768903ms)
+✔ recovery respects filter explicitly disabled (1.183352ms)
+✔ recovery respects auto recovery disabled (1.190132ms)
+✔ SPA navigation resets evidence without repeatedly requesting on same route (2.354265ms)
+✔ failure does not cause a retry or reload loop (4.666877ms)
+✔ hidden tab begins confirmation only after visibility changes (5.191848ms)
+✔ confirmed video ad is accelerated, muted and restored when the actual stream replaces it (7.922605ms)
+✔ shortener ignores ordinary video (1.943877ms)
+✔ shortener ignores unrelated ad class without visible overlay (3.108561ms)
+✔ shortener ignores infinite live stream (1.453959ms)
+✔ shortener ignores long content (1.291194ms)
+✔ shortener ignores native skip button (1.561862ms)
+✔ shortener ignores paused site (1.177714ms)
+✔ shortener ignores compatibility (1.588983ms)
+✔ disabling the shortener restores original playback settings immediately (1.412046ms)
+ℹ tests 130
+ℹ suites 0
+ℹ pass 130
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9490.300901
+
+
+--------------------------------
+Historical 3.1.0 report (not current results):
+ShieldBlock 3.1.0 — validation report
+Date: December 26, 2026
+Node v24.24.0
+
+Automated tests (Node, Chrome API mocks and DOM fixtures):
+101 passed; 0 failed; 0 skipped. The original 80 tests passed before
+editing, and 21 more tests now cover recovery detection, worker controls,
+and toolbar actions. This is NOT a live Chrome test or an ad-blocking rate.
+All first-party .js/.mjs files passed node --check.
+
+Baseline snapshot and statistics code comparison (byte-for-byte):
+PASS base-rules.json (unchanged from 3.0.0)
+PASS community-rules.json (unchanged from 3.0.0)
+PASS cosmetic-data.json (unchanged from 3.0.0)
+PASS initial-rules.json (unchanged from 3.0.0)
+PASS navigation-rules.json (unchanged from 3.0.0)
+PASS primevideo-rules.json (unchanged from 3.0.0)
+PASS streaming-rules.json (unchanged from 3.0.0)
+PASS statistics.js (unchanged from 3.0.0)
+PASS filter-sources/ATTRIBUTION.md (unchanged from 3.0.0)
+PASS filter-sources/easyprivacy.txt (unchanged from 3.0.0)
+PASS filter-sources/easylist.txt (unchanged from 3.0.0)
+
+Google Chrome for Testing 159.0.8154.112:
+Attempted browser launch in the test environment before editing; it
+terminated before the extension could load:
+chrome/browser/process_singleton_posix.cc:297 —
+socket() failed: Operation not permitted (1).
+Browser installation, live YouTube, Amazon and other websites,
+stream continuity and actual network ad-block rates: NOT VERIFIED.
+No estimated blocking or performance figures are presented as tests.
+The recovery detector does not bypass enforcement; compatibility and
+explicit pause can allow ads. The existing list counts are source entries,
+not measured advertisements. See CHROME-TEST-GUIDE.md to test in Chrome.
+
+Full current automated run:
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> shieldblock@3.1.0 test
+> node --test tests/*.test.mjs
+
+✔ background initialization and popup commands run end-to-end using Chrome API mocks (641.898983ms)
+✔ YouTube warning recovery validates sender, changes only YouTube and reloads at most once (6.263834ms)
+✔ native Skip Ad works on an unfamiliar website without modifying video (27.426511ms)
+✔ ignores unsafe or unrelated controls: Skip Intro {} (19.106549ms)
+✔ ignores unsafe or unrelated controls: Skip Recap {} (3.375285ms)
+✔ ignores unsafe or unrelated controls: Skip {} (4.345285ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"disabled":true} (3.361443ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"hidden":true} (3.836179ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"outside":true} (13.581036ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"covered":true} (8.67698ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"inDialog":true} (14.744459ms)
+✔ compatibility mode immediately removes cosmetic and auto-skip behavior (14.133749ms)
+✔ global/site pause and auto-skip off prevent automatic clicks (25.986061ms)
+✔ ordinary pages without videos do not start a repeating skip timer (13.507646ms)
+✔ domain compression retains distinct conditions and represents every source filter (53.091653ms)
+✔ large host list groups into bounded request-domain chunks rather than losing coverage (234.22718ms)
+✔ EasyList cosmetics use exact site exceptions, exclusions and simple disable switches (3.111607ms)
+✔ persistent counters track static/dynamic block matches, never allowances, across browser sessions (50.648468ms)
+✔ cosmetic engine hides only visible matching ad elements and counts actual display changes (27.48612ms)
+✔ cosmetic engine protects playback, sensitive containers, forms and non-ad iframes (12.447558ms)
+✔ cosmetic hiding reverses on pause, compatibility, selector change and removed content (3.917591ms)
+✔ dedicated video domains and paused sites suppress new cosmetic filtering (6.554002ms)
+✔ every packaged static rule has correct verified-stat classification, and static quota is respected (249.17868ms)
+✔ custom blocks, exceptions, document exceptions and comments compile with distinct IDs (7.422751ms)
+✔ custom rules reject malformed, dangerous, unsupported and over-limit filters (12.394428ms)
+✔ custom generic rules retain playback safety while document exceptions apply to documents (3.563197ms)
+✔ compiler puts supported exceptions first and handles unknown modifiers safely (6.444648ms)
+✔ stable action ID namespaces remain disjoint at the full list quota (132.209454ms)
+✔ live counters count real block matches, not allowance matches, and store no URLs (3.734475ms)
+✔ stats do not count ambiguous old community IDs during migration and report unavailable outside unpacked builds (1.449523ms)
+✔ redirect rules target known ad-click destinations only, with third-party main-frame scope (1.608543ms)
+✔ YouTube filter prunes only recognized ad fields from known player payloads (4.72001ms)
+✔ newsletter popup automatically dismissed without article text (165.104957ms)
+✔ dismissible subscription offer closes using native button (33.450314ms)
+✔ full-screen ad popup closes without touching other content (35.327491ms)
+✔ explicitly labelled advertisement dialog closes (12.648662ms)
+✔ newsletter form permits an explicit non-submit dismiss button (25.576424ms)
+✔ genuine subscriber-only gate matching reported screenshot stays intact (14.038595ms)
+✔ paywall with a close-like control is not clicked (3.409496ms)
+✔ structured paid-content metadata suppresses popup cleanup (4.742854ms)
+✔ explicit read-access gate without paid metadata stays intact (5.578663ms)
+✔ native close is not fabricated for a non-dismissible offer (4.404535ms)
+✔ protects ordinary dialog (6.976589ms)
+✔ protects cookie permission (5.643931ms)
+✔ protects login (7.270621ms)
+✔ protects checkout (8.592072ms)
+✔ protects age verification (10.100814ms)
+✔ protects password form (11.045748ms)
+✔ protects disabled control (7.534197ms)
+✔ protects hidden control (4.465156ms)
+✔ protects submit control (6.264998ms)
+✔ protects external link (5.007593ms)
+✔ protects media inside overlay (3.719662ms)
+✔ protects iframe inside overlay (11.471399ms)
+✔ visible active playback, fullscreen, and PiP suppress popup actions (17.443895ms)
+✔ covered control is not auto-clicked (14.408152ms)
+✔ per-site pause, compatibility, global pause, and explicit cleanup disable are honored (10.290189ms)
+✔ mutation observer catches a late popup without repeated clicking (20.876315ms)
+✔ changing cleanup toggle cancels pending dismissal and re-enables scanning (4.233546ms)
+✔ 1.9 enables cleanup once while preserving previous experimental choices (0.50455ms)
+✔ Prime countdown mute requires two observations and restores original audio when ad ends (34.693727ms)
+✔ Prime mute ignores shopping pages, unrelated hosts, normal labels and hidden timers (49.716845ms)
+✔ Prime mute is opt-in, respects global pause and site compatibility, and stops polling (52.48927ms)
+✔ Prime mute preserves originally muted audio and respects a manual unmute (24.585111ms)
+✔ Prime mute restores when player disappears, source changes, playback ends or page hides (70.386679ms)
+✔ manifest references every bundled entry point; quotas and rule structures fit (387.134199ms)
+✔ baseline ad networks blocked on unfamiliar and streaming sites (1373.27966ms)
+✔ common video delivery stays available (761.806842ms)
+✔ generic filters cannot block main-frame navigation or media resources (1.397876ms)
+✔ document and rule exceptions plus filters keep ordering (81.870506ms)
+✔ site-specific compatibility allows player requests but still blocks image and ping ads (457.566071ms)
+✔ global pause and site pause preserve unrelated site isolation (266.951451ms)
+✔ old invasive defaults migrate once; explicit later choices persist (1.607762ms)
+✔ advanced video engines are opt-in and suppressed on compatible or paused websites (0.875489ms)
+✔ list compiler deduplicates, prioritizes exceptions, and applies playback policy to refreshes (2.109257ms)
+✔ targeted tracking and ad-redirect rules do not broadly block site navigation (291.536973ms)
+✔ optional Prime Video rules block known ad XHRs only and respect playback/site/global exceptions (2244.982126ms)
+✔ expanded snapshot blocks additional ad/analytics hosts while preserving ordinary website URLs (515.103364ms)
+✔ popup and dashboard markup have unique IDs, linked scripts and no missing statically referenced controls (22.204495ms)
+✔ dashboard controls send real commands and render resulting state (46.948565ms)
+✔ toolbar renders actual tab and session counts and opens the full dashboard (5.951615ms)
+✔ YouTube toolbar recovery controls are connected to the correct worker commands (12.83367ms)
+✔ confirmed visible YouTube hard-block warning requests recovery just once (14.709086ms)
+✔ no recovery for hidden warning (2.52971ms)
+✔ no recovery for hidden allow control (2.181366ms)
+✔ no recovery for no allow control (1.978981ms)
+✔ no recovery for soft warning (11.643568ms)
+✔ no recovery for unrelated player error (1.40131ms)
+✔ no recovery for outside player (1.875745ms)
+✔ no recovery for actively playing (1.900222ms)
+✔ no recovery for homepage (1.864007ms)
+✔ no recovery for lookalike host (1.302042ms)
+✔ no recovery for insecure origin (1.145536ms)
+✔ no recovery for hidden tab (4.480298ms)
+✔ recovery respects global pause (6.621904ms)
+✔ recovery respects site allowlist (1.99865ms)
+✔ recovery respects compatibility (1.391025ms)
+✔ recovery respects auto recovery disabled (4.551015ms)
+✔ SPA navigation resets evidence without repeatedly requesting on same route (1.970438ms)
+✔ failure does not cause a retry or reload loop (1.8862ms)
+✔ hidden tab begins confirmation only after visibility changes (1.216191ms)
+ℹ tests 101
+ℹ suites 0
+ℹ pass 101
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7352.630227
+
+
+--------------------------------
+Historical 3.0.0 validation report (not a current result):
+ShieldBlock 3.0.0 — validation report
+Date: December 20, 2026
+Node: v24.24.0
+
+Source network and cosmetic snapshots:
+{
+  updated: '2026-12-20T14:09:00Z',
+  versions: [ '202612201409', '202612201409' ],
+  total: 13905,
+  sourceFilters: 111967,
+  supportedFilters: 111967,
+  cosmeticTotal: 23945,
+  cosmeticExceptions: 493
+}
+community-rules.json: OK
+cosmetic-data.json: OK
+initial-rules.json: OK
+
+JavaScript syntax checks:
+PASS background.js
+PASS content.js
+PASS cosmetic-compiler.js
+PASS cosmetic.js
+PASS custom-rules.js
+PASS dashboard.js
+PASS filter-compiler.js
+PASS netflix-ad-mute.js
+PASS netflix-filter.js
+PASS netflix-registration.js
+PASS playback-protection.js
+PASS popup.js
+PASS primevideo-ad-mute.js
+PASS reader-cleanup.js
+PASS rule-ids.js
+PASS statistics.js
+PASS streaming-sites.js
+PASS twitch-bridge.js
+PASS twitch-engine-marker.js
+PASS twitch-registration.js
+PASS youtube-ad-fast.js
+PASS youtube-filter.js
+PASS youtube-registration.js
+PASS scripts/build-snapshot.mjs
+PASS tests/background.test.mjs
+PASS tests/content.test.mjs
+PASS tests/full-upgrade.test.mjs
+PASS tests/new-features.test.mjs
+PASS tests/popup-cleanup.test.mjs
+PASS tests/primevideo.test.mjs
+PASS tests/rules.test.mjs
+PASS tests/ui.test.mjs
+PASS tests/manual/validate-dom.cjs
+PASS vendor/purple/bundle.js
+
+Regression tests (simulated Chrome API and matching, DOM, UI):
+
+> shieldblock@3.0.0 test
+> node --test tests/*.test.mjs
+
+✔ background initialization and popup commands run end-to-end using Chrome API mocks (167.25428ms)
+✔ native Skip Ad works on an unfamiliar website without modifying video (11.301433ms)
+✔ ignores unsafe or unrelated controls: Skip Intro {} (2.39123ms)
+✔ ignores unsafe or unrelated controls: Skip Recap {} (1.817774ms)
+✔ ignores unsafe or unrelated controls: Skip {} (1.902071ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"disabled":true} (2.240742ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"hidden":true} (2.220772ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"outside":true} (2.12614ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"covered":true} (2.906097ms)
+✔ ignores unsafe or unrelated controls: Skip Ad {"inDialog":true} (2.798976ms)
+✔ compatibility mode immediately removes cosmetic and auto-skip behavior (2.807148ms)
+✔ global/site pause and auto-skip off prevent automatic clicks (5.870893ms)
+✔ ordinary pages without videos do not start a repeating skip timer (3.037877ms)
+✔ domain compression retains distinct conditions and represents every source filter (5.049504ms)
+✔ large host list groups into bounded request-domain chunks rather than losing coverage (54.891802ms)
+✔ EasyList cosmetics use exact site exceptions, exclusions and simple disable switches (2.476228ms)
+✔ persistent counters track static/dynamic block matches, never allowances, across browser sessions (1.792376ms)
+✔ cosmetic engine hides only visible matching ad elements and counts actual display changes (15.594734ms)
+✔ cosmetic engine protects playback, sensitive containers, forms and non-ad iframes (4.77567ms)
+✔ cosmetic hiding reverses on pause, compatibility, selector change and removed content (1.824474ms)
+✔ dedicated video domains and paused sites suppress new cosmetic filtering (7.203581ms)
+✔ every packaged static rule has correct verified-stat classification, and static quota is respected (64.057499ms)
+✔ custom blocks, exceptions, document exceptions and comments compile with distinct IDs (2.473575ms)
+✔ custom rules reject malformed, dangerous, unsupported and over-limit filters (7.563599ms)
+✔ custom generic rules retain playback safety while document exceptions apply to documents (0.328536ms)
+✔ compiler puts supported exceptions first and handles unknown modifiers safely (1.080772ms)
+✔ stable action ID namespaces remain disjoint at the full list quota (56.85123ms)
+✔ live counters count real block matches, not allowance matches, and store no URLs (9.84969ms)
+✔ stats do not count ambiguous old community IDs during migration and report unavailable outside unpacked builds (0.346774ms)
+✔ redirect rules target known ad-click destinations only, with third-party main-frame scope (0.7086ms)
+✔ YouTube filter prunes only recognized ad fields from known player payloads (4.55089ms)
+✔ newsletter popup automatically dismissed without article text (23.389162ms)
+✔ dismissible subscription offer closes using native button (11.522546ms)
+✔ full-screen ad popup closes without touching other content (3.300593ms)
+✔ explicitly labelled advertisement dialog closes (3.118809ms)
+✔ newsletter form permits an explicit non-submit dismiss button (4.032347ms)
+✔ genuine subscriber-only gate matching reported screenshot stays intact (1.837454ms)
+✔ paywall with a close-like control is not clicked (1.806688ms)
+✔ structured paid-content metadata suppresses popup cleanup (2.824624ms)
+✔ explicit read-access gate without paid metadata stays intact (5.155334ms)
+✔ native close is not fabricated for a non-dismissible offer (3.441866ms)
+✔ protects ordinary dialog (1.853539ms)
+✔ protects cookie permission (1.683341ms)
+✔ protects login (1.521657ms)
+✔ protects checkout (1.935592ms)
+✔ protects age verification (2.399242ms)
+✔ protects password form (2.824264ms)
+✔ protects disabled control (1.730843ms)
+✔ protects hidden control (4.962723ms)
+✔ protects submit control (1.95445ms)
+✔ protects external link (1.616441ms)
+✔ protects media inside overlay (1.755821ms)
+✔ protects iframe inside overlay (1.515578ms)
+✔ visible active playback, fullscreen, and PiP suppress popup actions (6.049523ms)
+✔ covered control is not auto-clicked (1.948702ms)
+✔ per-site pause, compatibility, global pause, and explicit cleanup disable are honored (2.739547ms)
+✔ mutation observer catches a late popup without repeated clicking (3.99429ms)
+✔ changing cleanup toggle cancels pending dismissal and re-enables scanning (2.060511ms)
+✔ 1.9 enables cleanup once while preserving previous experimental choices (0.290539ms)
+✔ Prime countdown mute requires two observations and restores original audio when ad ends (10.908509ms)
+✔ Prime mute ignores shopping pages, unrelated hosts, normal labels and hidden timers (10.80328ms)
+✔ Prime mute is opt-in, respects global pause and site compatibility, and stops polling (5.097757ms)
+✔ Prime mute preserves originally muted audio and respects a manual unmute (1.757824ms)
+✔ Prime mute restores when player disappears, source changes, playback ends or page hides (5.101252ms)
+✔ manifest references every bundled entry point; quotas and rule structures fit (127.967937ms)
+✔ baseline ad networks blocked on unfamiliar and streaming sites (1060.326114ms)
+✔ common video delivery stays available (475.575512ms)
+✔ generic filters cannot block main-frame navigation or media resources (0.778115ms)
+✔ document and rule exceptions plus filters keep ordering (59.782325ms)
+✔ site-specific compatibility allows player requests but still blocks image and ping ads (328.547859ms)
+✔ global pause and site pause preserve unrelated site isolation (182.80026ms)
+✔ old invasive defaults migrate once; explicit later choices persist (1.043395ms)
+✔ advanced video engines are opt-in and suppressed on compatible or paused websites (0.500526ms)
+✔ list compiler deduplicates, prioritizes exceptions, and applies playback policy to refreshes (1.374816ms)
+✔ targeted tracking and ad-redirect rules do not broadly block site navigation (137.340027ms)
+✔ optional Prime Video rules block known ad XHRs only and respect playback/site/global exceptions (1386.854775ms)
+✔ expanded snapshot blocks additional ad/analytics hosts while preserving ordinary website URLs (290.408119ms)
+✔ popup and dashboard markup have unique IDs, linked scripts and no missing statically referenced controls (3.108583ms)
+✔ dashboard controls send real commands and render resulting state (43.483999ms)
+✔ toolbar renders actual tab and session counts and opens the full dashboard (6.037374ms)
+ℹ tests 80
+ℹ suites 0
+ℹ pass 80
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4323.705498
+
+Independent CSS syntax and DOM-selector validation (no browser layout):
+PASS CSS syntax parse: 23663 distinct cosmetic selectors (css-tree; not Chrome).
+PASS real DOM selector APIs (Linkedom, simulated layout): 3 intended nodes marked, video/normal iframe/paywall/content preserved; pause restored all.
+
+Chrome launch attempt:
+Google Chrome for Testing 159.0.8154.112 
+Downloaded from official Chrome for Testing stable distribution. Playwright launch with the unpacked extension was attempted; Chrome terminated before loading the extension:
+FATAL: chrome/browser/process_singleton_posix.cc:297 Check failed: socket() failed: Operation not permitted (1).
+No actual Chrome installation, live website ad-removal rate, signed-in streaming test, or CPU/memory performance benchmark has been verified.
+
+Manual smoke fixture serving (HTTP endpoint checks only, not ad blocking):
+PASS HTTP network-smoke-test.html
+PASS HTTP popup-smoke-test.html
+PASS HTTP cosmetic-smoke-test.html
+PASS HTTP shieldblock-ad-probe.js
+PASS HTTP shieldblock-content-probe.js
+
+Verified real ad counts will be collected on the user’s Chrome installation only; source-rule counts are not ad counts.

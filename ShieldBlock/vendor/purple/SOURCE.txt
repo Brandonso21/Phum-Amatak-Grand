@@ -1,0 +1,17 @@
+Purple Ads Blocker for Twitch, version 2.10.0.
+Copyright 2021-present Arthur Bolsoni and relevant third-party contributors.
+Apache License 2.0; third-party notices are included in this directory.
+
+Source repository: https://github.com/arthurbolsoni/Purple-adblock
+Release: https://github.com/arthurbolsoni/Purple-adblock/releases/tag/2.10.0
+Original release asset: purple-adblock-2.10.0-chromium.zip
+Published 2026-12-12.
+SHA-256 verified against the release API:
+800b753fb3e1028c5a67016ce96250f235e489ed65ab4a00c4fe7efe4374ebdb
+
+The bundled engine file is unmodified from the original release.
+ShieldBlock provides its own preference bridge, UI, activation, and ad-state
+display. The original Purple popup, background diagnostics, and persistent
+backup-session storage are not included. ShieldBlock's bridge disables
+diagnostics, persistent backup sessions, and debug mode and does not forward
+diagnostic messages to extension storage or any external service.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShieldBlock — popup smoke test</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 16px;line-height:1.5}
+button{font:inherit;padding:10px;margin:5px;cursor:pointer}
+dialog{border:1px solid #ddd;border-radius:12px;padding:24px;max-width:400px}
+dialog::backdrop{background:#0008}
+#result{padding:12px;background:#eee;border-radius:8px}
+</style>
+<h1>Popup cleanup smoke test</h1>
+<p>From the ShieldBlock folder run <code>python tests/manual/serve-smoke.py</code>, then visit <code>http://localhost:8765/popup-smoke-test.html</code> with the extension loaded. This is a test fixture, not a live website.</p>
+<p>With Popup &amp; overlay cleanup enabled, the newsletter and ad dialogs below should close after a short delay. The subscriber-only and privacy dialogs should stay open.</p>
+<button type="button" data-open="newsletter">Newsletter</button>
+<button type="button" data-open="ad">Advertisement</button>
+<button type="button" data-open="gate">Subscriber-only gate</button>
+<button type="button" data-open="privacy">Privacy choices</button>
+<p id="result" aria-live="polite">Choose a test.</p>
+<dialog id="newsletter" class="newsletter-popup"><h2>Join our newsletter</h2><p>Get news and special offers.</p><button type="button" data-close>No thanks</button></dialog>
+<dialog id="ad" class="fullscreen-ad" aria-label="Advertisement"><h2>Advertisement</h2><p>Sponsored message</p><button type="button" data-close>Close ad</button></dialog>
+<dialog id="gate" class="subscription-modal"><h2>This article is available only to subscribers.</h2><p>Special offer. Subscription required.</p><button type="button" data-close>Close</button></dialog>
+<dialog id="privacy"><h2>Privacy choices</h2><p>Cookie preferences</p><button type="button" data-close>Close</button></dialog>
+<script>
+for(const button of document.querySelectorAll('[data-open]'))button.addEventListener('click',()=>{
+ const dialog=document.getElementById(button.dataset.open);
+ document.getElementById('result').textContent='Opened '+dialog.id+'.';
+ dialog.showModal();
+});
+for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',event=>{
+ const dialog=button.closest('dialog');dialog.close();
+ document.getElementById('result').textContent=dialog.id+' closed via '+(event.isTrusted?'manual':'programmatic')+' click.';
+});
+</script>
+</html>

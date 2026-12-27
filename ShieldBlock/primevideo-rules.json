@@ -1,0 +1,36 @@
+[
+  {
+    "id": 450,
+    "priority": 20,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||primevideo.com/cdp/getVideoAds^",
+      "initiatorDomains": [
+        "primevideo.com",
+        "amazon.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 451,
+    "priority": 20,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||amazon.com/cdp/getVideoAds^",
+      "initiatorDomains": [
+        "primevideo.com",
+        "amazon.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ]
+    }
+  }
+]

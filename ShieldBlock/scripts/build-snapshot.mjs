@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import {compileNetworkLists} from '../filter-compiler.js';
+import {compileCosmetics} from '../cosmetic-compiler.js';
+const [a,p]=process.argv.slice(2).map(f=>fs.readFileSync(f,'utf8'));
+const network=compileNetworkLists(a,p),cosmetic=compileCosmetics(a,p);
+const versions=[a,p].map(s=>s.match(/^! Version:\s*(.+)$/m)?.[1]||'unknown');
+const v=versions[0],updated=/^\d{12}$/.test(v)?v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6,8)+'T'+v.slice(8,10)+':'+v.slice(10,12)+':00Z':new Date().toISOString();
+fs.writeFileSync('community-rules.json',JSON.stringify(network.rules));
+fs.writeFileSync('initial-rules.json',JSON.stringify({updated,versions,total:network.rules.length,sourceFilters:network.sourceFilters,supportedFilters:network.supportedFilters,cosmeticTotal:cosmetic.total,cosmeticExceptions:cosmetic.exceptionCount}));
+fs.writeFileSync('cosmetic-data.json',JSON.stringify(cosmetic));
+console.log(JSON.parse(fs.readFileSync('initial-rules.json','utf8')));

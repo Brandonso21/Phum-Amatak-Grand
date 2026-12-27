@@ -1,0 +1,51 @@
+html[data-shieldblock-on][data-shieldblock-streaming] ins.adsbygoogle:not(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player):not(:has(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player)),
+html[data-shieldblock-on][data-shieldblock-streaming] [id^="google_ads_iframe_"]:not(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player):not(:has(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player)),
+html[data-shieldblock-on][data-shieldblock-streaming] [id^="div-gpt-ad"]:not(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player):not(:has(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player)),
+html[data-shieldblock-on][data-shieldblock-streaming] [data-google-query-id]:not(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player):not(:has(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player)),
+html[data-shieldblock-on][data-shieldblock-streaming] [data-ad-slot]:not(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player):not(:has(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player)),
+html[data-shieldblock-on][data-shieldblock-streaming] iframe:is([src^="https://doubleclick.net/"],[src^="https://ad.doubleclick.net/"],[src^="https://googleads.g.doubleclick.net/"],[src^="//doubleclick.net/"]),
+html[data-shieldblock-on][data-shieldblock-streaming] iframe:is([src^="https://googlesyndication.com/"],[src^="https://pagead2.googlesyndication.com/"],[src^="https://tpc.googlesyndication.com/"],[src^="//googlesyndication.com/"]),
+html[data-shieldblock-on][data-shieldblock-streaming] [id^="taboola-"]:not(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player):not(:has(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player)),
+html[data-shieldblock-on][data-shieldblock-streaming] [data-widget-id][class*="outbrain"]:not(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player):not(:has(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player)),
+html[data-shieldblock-on][data-shieldblock-streaming] .OUTBRAIN:not(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player):not(:has(video,audio,iframe,canvas,object,embed,[role="application"],[data-player],.video-js,.jwplayer,.html5-video-player)),
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-display-ad-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-promoted-sparkles-web-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-promoted-video-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-ad-slot-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-in-feed-ad-layout-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-action-companion-ad-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-banner-promo-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-search-pyv-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-companion-slot-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] ytd-promoted-sparkles-text-search-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] #masthead-ad {
+  display: none !important;
+}
+
+/* Platform-specific cosmetic filters from EasyList, December 18, 2026. */
+html[data-shieldblock-on][data-shieldblock-site="twitch.tv"] .stream-display-ad__wrapper,
+html[data-shieldblock-on][data-shieldblock-site="twitch.tv"] [data-test-selector="sda-wrapper"],
+html[data-shieldblock-on][data-shieldblock-site="twitch.tv"] button[aria-label="Learn more about this ad"],
+html[data-shieldblock-on][data-shieldblock-site="hulu.com"] .PauseAdCreative-wrap,
+html[data-shieldblock-on][data-shieldblock-site="pluto.tv"] .pauseAdContainer,
+html[data-shieldblock-on][data-shieldblock-site="dailymotion.com"] div[class^="AdBanner"],
+html[data-shieldblock-on][data-shieldblock-site="dailymotion.com"] div[class^="DisplayAd"],
+html[data-shieldblock-on][data-shieldblock-site="dailymotion.com"] div[class^="NewWatchingDiscovery__adSection"],
+html[data-shieldblock-on][data-shieldblock-site="dailymotion.com"] div[class^="VideoInfo__videoInfoAdContainer"] {
+  display: none !important;
+}
+html[data-shieldblock-on][data-shieldblock-site="twitch.tv"] .video-player--stream-display-ad_lower-third {
+  height:100% !important;
+}
+
+/* Shopping/affiliate promotions supported by the bundled December 18 EasyList snapshot. */
+html[data-shieldblock-on][data-shieldblock-youtube] #description-inner > ytd-merch-shelf-renderer > #main.ytd-merch-shelf-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] #shopping-timely-shelf,
+html[data-shieldblock-on][data-shieldblock-youtube] .ytd-watch-flexy > ytd-merch-shelf-renderer > #main.ytd-merch-shelf-renderer,
+html[data-shieldblock-on][data-shieldblock-youtube] yt-overlay-product-sticker {
+  display:none !important;
+}
+
+/* Netflix pause advertisement overlay (uAssets issue #24914, May 2025). */
+html[data-shieldblock-on][data-shieldblock-netflix] [data-uia="pause-ad"] {display:none !important;}
+

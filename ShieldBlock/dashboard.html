@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShieldBlock Dashboard</title><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#overview"><img src="assets/icon48.png" alt="" width="44" height="44"><div><strong>ShieldBlock</strong><small>Protection dashboard</small></div></a>
+  <nav aria-label="Dashboard sections">
+    <button data-view="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">◈</span> Overview</button>
+    <button data-view="sites"><span class="nav-icon" aria-hidden="true">◎</span> Website controls</button>
+    <button data-view="rules"><span class="nav-icon" aria-hidden="true">⌘</span> Custom filters</button>
+    <button data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span> Protection settings</button>
+  </nav>
+  <div class="sidebar-footer"><div class="privacy-dot"></div><div><strong>Local only</strong><small>Settings and counters stay in Chrome.</small></div></div>
+  <span id="version" class="sidebar-version"></span>
+</aside>
+<main>
+  <header class="topbar"><div><p class="eyebrow">ShieldBlock</p><h1 id="sectionTitle">Overview</h1></div><div class="status-pill"><span id="statusDot"></span><span id="globalStatus">Connecting…</span></div></header>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <section class="view" id="overview">
+    <div class="hero">
+      <div><p class="eyebrow">BROWSER PROTECTION</p><h2 id="heroTitle">Loading protection…</h2><p>Block unwanted network requests, dismiss optional popups and keep video playback stable.</p><button class="primary" id="globalToggle" disabled>Loading…</button></div>
+      <img src="assets/icon128.png" width="116" height="116" alt="">
+    </div>
+    <div class="section-heading"><h2>Protection activity</h2><span>Current browser session</span></div>
+    <div class="metrics">
+      <article class="metric"><span>Session network blocks</span><strong id="sessionTotal">—</strong><small id="statsStatus">Connecting to Chrome…</small></article>
+      <article class="metric"><span>Compiled community rules</span><strong id="totalRules">—</strong><small>EasyList + EasyPrivacy</small></article>
+      <article class="metric"><span>Allowlisted domains</span><strong id="allowedTotal">—</strong><small>Protection is paused here</small></article>
+      <article class="metric"><span>Custom network rules</span><strong id="customTotal">—</strong><small>Your enabled filters</small></article>
+    </div>
+    <div class="two-col">
+      <article class="panel"><h2>Filter subscriptions</h2><p>Community lists update automatically every day when the browser is available.</p><div class="list-line"><div><strong>EasyList</strong><small>Ads and advertising networks</small></div><span class="chip">Included</span></div><div class="list-line"><div><strong>EasyPrivacy</strong><small>Tracking requests</small></div><span class="chip">Included</span></div><div class="list-line"><span>Represented network filters</span><strong id="sourceRules">—</strong></div><div class="list-line"><span>Cosmetic filters</span><strong id="cosmeticRules">—</strong></div><div class="list-line"><span>Last successful update</span><strong id="lastUpdate">—</strong></div><p class="muted" id="listSource">Waiting for filter status.</p><button class="secondary" id="refresh" disabled>Check for filter updates</button></article>
+      <article class="panel"><h2>Live statistics</h2><p>Counts are based on Chrome's actual block-rule match events, not guessed ad counts. No URLs or browsing history are stored.</p><div class="list-line"><span>All-time verified block events</span><strong id="lifetimeTotal">—</strong></div><div class="list-line"><span>First verified block</span><strong id="firstBlock">—</strong></div><div class="list-line"><span>Last verified block</span><strong id="lastBlock">—</strong></div><div class="list-line"><span>Monitoring</span><strong id="monitoring">—</strong></div><div class="list-line"><span>Counting since</span><strong id="since">—</strong></div><p class="muted">Session counts reset on browser restart or extension reload. All-time counts are saved locally in batches; resets clear both. The toolbar separately reports currently hidden page elements.</p><button class="secondary" id="resetStats" disabled>Reset all counters</button></article>
+    </div>
+  </section>
+  <section class="view" id="sites" hidden>
+    <div class="section-heading"><h2>Website allowlist</h2><span>Includes subdomains</span></div>
+    <article class="panel"><p>Pause all ShieldBlock protection for selected websites. Reload affected pages after making changes.</p><form id="allowForm" class="form-row"><label class="sr-only" for="allowInput">Domain name</label><input id="allowInput" placeholder="example.com" required maxlength="253" autocomplete="off"><button class="primary" type="submit" disabled>Add website</button></form><div id="allowList" class="domain-list"></div></article>
+    <div class="section-heading"><h2>Playback compatibility</h2><span>Includes subdomains</span></div>
+    <article class="panel"><p>Relax potentially playback-critical filters and page modifications while keeping image and beacon filtering. Useful for video sites that buffer or fail to load.</p><form id="compatForm" class="form-row"><label class="sr-only" for="compatInput">Domain name</label><input id="compatInput" placeholder="video.example.com" required maxlength="253" autocomplete="off"><button class="primary" type="submit" disabled>Add website</button></form><div id="compatList" class="domain-list"></div></article>
+  </section>
+  <section class="view" id="rules" hidden>
+    <article class="panel"><div class="section-heading"><h2>Custom network filters</h2><span id="ruleCount">—</span></div><p>Add one supported Adblock Plus-style network rule per line. Invalid or unsupported filters are rejected without replacing your existing rules.</p>
+      <label for="ruleEditor" class="editor-label">Filter rules</label><textarea id="ruleEditor" rows="13" spellcheck="false" maxlength="100000" placeholder="! Example rules&#10;||ads.example.com^$third-party&#10;@@||example.com/required.js$script" disabled></textarea>
+      <div class="form-row editor-actions"><button class="primary" id="saveRules" disabled>Save and apply rules</button><button class="secondary" id="revertRules" disabled>Discard edits</button><span class="muted" id="editState">Loading…</span></div>
+      <p class="error" id="ruleError" role="alert" hidden></p>
+    </article>
+    <article class="panel"><h2>Supported syntax</h2><div class="example"><code>||ads.example.com^</code><span>Block requests to a domain and its subdomains.</span></div><div class="example"><code>||tracker.example.com^$third-party,xmlhttprequest</code><span>Block third-party tracking requests.</span></div><div class="example"><code>@@||example.com/required.js$script</code><span>Allow a required script.</span></div><div class="example"><code>@@||example.com^$document</code><span>Allow matching documents and their descendants.</span></div><p class="muted">Maximum 500 distinct network rules. Cosmetic selectors, scriptlets, regex filters, redirect modifiers and unrestricted navigation blocks are not supported. Playback compatibility and global/site pause retain higher priority.</p></article>
+  </section>
+  <section class="view" id="settings" hidden>
+    <article class="panel"><h2>Web protection</h2><p>Safe defaults for everyday browsing.</p><div id="generalToggles"></div></article>
+    <article class="panel"><h2>Experimental streaming tools</h2><p>Optional techniques may affect playback. Reload affected tabs after changing player-engine settings.</p><div id="streamToggles"></div></article>
+  </section>
+  <footer>ShieldBlock • Manifest V3 • Private by design</footer>
+</main>
+<script src="dashboard.js"></script>
+</body></html>

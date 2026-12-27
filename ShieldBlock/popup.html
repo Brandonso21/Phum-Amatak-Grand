@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShieldBlock</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><img src="assets/icon48.png" width="42" height="42" alt=""><div><h1>ShieldBlock</h1><p>Web protection <span id="version" class="version"></span></p></div><button id="openDashboard" class="icon-button" title="Open dashboard" aria-label="Open dashboard">⚙</button></header>
+  <main>
+    <section class="hero">
+      <div class="status-top"><span class="indicator" id="indicator"></span><span id="state">Connecting…</span></div>
+      <p id="site" class="site">Current website</p>
+      <div class="numbers">
+        <div><span>Current tab</span><strong id="tabCount">—</strong></div>
+        <div><span>Browser session</span><strong id="sessionCount">—</strong></div>
+      </div>
+      <div class="numbers secondary-counts"><div><span>All-time network blocks</span><strong id="lifetimeCount">—</strong></div><div><span>Hidden page elements</span><strong id="cosmeticCount">—</strong></div></div>
+      <p id="statsNote" class="muted">Network block-rule matches</p>
+      <button class="power" id="power" disabled>Loading…</button>
+      <p id="pageStatus" class="page-status" aria-live="polite" hidden></p>
+      <div class="two"><button class="secondary" id="siteToggle" disabled>Pause on this site</button><button class="secondary" id="compat" disabled>Playback compatibility</button></div>
+      <p class="muted compat-note">If video buffers, compatibility mode relaxes filtering for this website.</p>
+      <button class="secondary repair" id="repair" disabled>Repair page protection</button>
+    </section>
+    <section id="youtubeRecoveryPanel" class="youtube-recovery" hidden>
+      <h2>YouTube ad protection</h2>
+      <p id="youtubeRecoveryNote" class="muted" aria-live="polite"></p>
+      <p id="youtubeDiagnostics" class="page-status" aria-live="polite">Checking player connection…</p>
+      <label class="toggle-line"><span><strong>Automatic player-first retry</strong><small>On a confirmed warning, relax three first-party ad API XHR blocks once, keeping video-ad filtering active.</small></span><input type="checkbox" id="youtubeAutoRecovery" disabled></label>
+      <div class="recovery-actions">
+        <button id="youtubeCompat" class="secondary" disabled>Playback compatibility (allows ads)</button>
+        <button id="youtubePause" class="secondary" disabled>Allow YouTube ads &amp; reload</button>
+        <button id="youtubeRestore" class="secondary" disabled>Activate YouTube blocking &amp; reload</button>
+      </div>
+    </section>
+    <section class="details">
+      <div class="line"><span>Network rules</span><strong id="count">—</strong></div>
+      <div class="line"><span>Represented network filters</span><strong id="sourceCount">—</strong></div>
+      <div class="line"><span>Cosmetic filters</span><strong id="cosmeticRulesCount">—</strong></div>
+      <div class="line"><span>Last filter update</span><strong id="updated">—</strong></div>
+      <p class="muted" id="source">EasyList + EasyPrivacy • daily</p>
+      <button id="refresh" class="secondary" disabled>Check for updates</button>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="settings">
+      <label class="toggle-line"><span><strong>Page ad hiding</strong><small>EasyList cosmetic filters on everyday sites</small></span><input type="checkbox" id="cosmeticFiltering" disabled></label>
+      <label class="toggle-line"><span><strong>Popup &amp; overlay cleanup</strong><small>Closes clearly optional offers</small></span><input type="checkbox" id="readerCleanup" disabled></label>
+      <label class="toggle-line"><span><strong>Ad redirect protection</strong><small>Blocks known ad-click destinations</small></span><input type="checkbox" id="blockAdRedirects" disabled></label>
+      <label class="toggle-line"><span><strong>Streaming auto-skip</strong><small>Uses the player's visible Skip Ad button</small></span><input type="checkbox" id="skip" disabled></label>
+      <details><summary>Experimental video tools</summary>
+        <label class="toggle-line"><span><strong>Twitch video filtering</strong><small>May cause buffering; reload</small></span><input type="checkbox" id="twitchAdvanced" disabled></label>
+        <label class="toggle-line"><span><strong>YouTube advanced filtering</strong><small>Player metadata filter; reload</small></span><input type="checkbox" id="youtubeFilter" disabled></label>
+        <label class="toggle-line"><span><strong>Shorten detected YouTube ads</strong><small>Temporarily speeds confirmed short ads</small></span><input type="checkbox" id="youtubeShortenAds" disabled></label>
+        <label class="toggle-line"><span><strong>Netflix video filtering</strong><small>May affect playback; reload</small></span><input type="checkbox" id="netflixFilter" disabled></label>
+        <label class="toggle-line"><span><strong>Mute Netflix commercials</strong><small>Restores audio when detection ends</small></span><input type="checkbox" id="netflixMuteAds" disabled></label>
+        <label class="toggle-line"><span><strong>Amazon Prime Video ad filtering</strong><small>Experimental ad-request blocking; reload</small></span><input type="checkbox" id="primeVideoFilter" disabled></label>
+        <label class="toggle-line"><span><strong>Mute Prime Video commercials</strong><small>Optional quiet fallback, not ad removal</small></span><input type="checkbox" id="primeVideoMuteAds" disabled></label>
+      </details>
+    </section>
+    <button class="text-button" id="reload" disabled>Reload current page</button>
+    <button class="dashboard-button" id="dashboardLink">Open dashboard <span aria-hidden="true">→</span></button>
+  </main>
+  <script src="popup.js"></script>
+</body></html>

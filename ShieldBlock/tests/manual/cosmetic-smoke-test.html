@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShieldBlock cosmetic smoke test</title>
+<style>
+body{font:16px system-ui;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.5}
+.fixture{padding:16px;border:1px solid #cbd5e1;margin:12px 0;border-radius:8px}
+.ad-banner,.ad-slot{background:#ffedd5}.protected{background:#e0f2fe}button{padding:10px;font:inherit}
+</style>
+<h1>ShieldBlock cosmetic smoke test</h1>
+<p>These are synthetic ad-marker fixtures, not real advertisements. With Page ad hiding enabled, the two orange banners should disappear, but the article, protected video container and subscriber gate must remain. In the toolbar, inspect the actual hidden-page-elements count.</p>
+<div class="fixture ad-banner" id="test-ad-banner">Synthetic banner (should hide)</div>
+<div class="fixture ad-slot" id="test-ad-slot">Synthetic ad slot (should hide)</div>
+<article class="fixture">Normal article text (should remain).</article>
+<div class="fixture ad-banner protected" id="test-player"><video controls width="220" height="90" aria-label="Player fixture"></video><p>Video container (should remain).</p></div>
+<section class="fixture ad-banner protected paywall" id="test-gate"><p>Subscription required. Protected gate (should remain).</p></section>
+<button id="add">Add another synthetic ad</button>
+<p>Turn off Page ad hiding or enable site playback compatibility to restore the orange elements. Re-enable it to hide them again. The counter must not claim live ad-server requests for this purely cosmetic test.</p>
+<script>
+document.getElementById('add').onclick=()=>{const el=document.createElement('div');el.className='fixture ad-banner';el.textContent='Dynamically inserted synthetic ad';document.body.append(el);};
+</script>
+</html>

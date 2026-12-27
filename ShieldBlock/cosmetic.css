@@ -1,0 +1,2 @@
+/* Only elements explicitly verified by the cosmetic engine are hidden. */
+html[data-shieldblock-cosmetic-active] [data-shieldblock-cosmetic-hidden] {display:none !important;}
